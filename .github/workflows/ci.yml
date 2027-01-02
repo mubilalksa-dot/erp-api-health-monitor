@@ -20,4 +20,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Smoke check (config errors exit 2)
         run: |
-          python -m health_monitor /nonexistent.json; test $? -eq 2
+          set +e
+          python -m health_monitor /nonexistent.json
+          test $? -eq 2
